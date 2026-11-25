@@ -22,6 +22,17 @@ const metricColors = [
 ];
 const metrics = copy.metrics.map((label, i) => ({ label, value: metricValues[i], color: metricColors[i] }));
 
+const reelPhotos = [
+  "https://images.pexels.com/photos/19138965/pexels-photo-19138965.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "https://images.pexels.com/photos/4803672/pexels-photo-4803672.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "https://images.pexels.com/photos/10086629/pexels-photo-10086629.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  "https://images.pexels.com/photos/8520080/pexels-photo-8520080.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/35021561/pexels-photo-35021561.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  "https://images.pexels.com/photos/35703187/pexels-photo-35703187.jpeg?auto=compress&cs=tinysrgb&w=900",
+];
+const reelWidths = ["w-64", "w-72", "w-[26rem]", "w-80", "w-[24rem]", "w-72"];
+const reel = copy.reel.map((item, i) => ({ ...item, src: reelPhotos[i], width: reelWidths[i] }));
+
 function SectionTag({ n, children }: { n: string; children: string }) {
   return (
     <p className="hud-label flex items-center gap-3 text-accent">
@@ -190,6 +201,29 @@ export default function Landing() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-label={copy.reelLabel} className="group/reel relative overflow-hidden py-2">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink-950 to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink-950 to-transparent sm:w-28" />
+        <div className="flex w-max animate-reel group-hover/reel:[animation-play-state:paused]">
+          {[0, 1].map((copyIndex) => (
+            <ul key={copyIndex} className="flex shrink-0 gap-3 pr-3" aria-hidden={copyIndex === 1}>
+              {reel.map((shot) => (
+                <li key={shot.label} className={`relative h-72 shrink-0 overflow-hidden sm:h-96 ${shot.width}`}>
+                  <img src={shot.src} alt={shot.alt} className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent" />
+                  <p className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                    <span className="font-display text-lg font-black uppercase leading-none tracking-tight text-white sm:text-xl">
+                      {shot.label}
+                    </span>
+                    <span className="h-2 w-2 shrink-0 bg-accent" />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 

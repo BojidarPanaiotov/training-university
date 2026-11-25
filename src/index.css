@@ -20,6 +20,7 @@
   --animate-spin-slow: orbit 22s linear infinite;
   --animate-spin-slower: orbit 60s linear infinite reverse;
   --animate-marquee: marquee 30s linear infinite;
+  --animate-reel: marquee 48s linear infinite;
   --animate-scan: scan 4s ease-in-out infinite;
   --animate-ecg: ecg 3s linear infinite;
   --animate-blink: blink 1.2s steps(2, start) infinite;
