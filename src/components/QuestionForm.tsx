@@ -84,8 +84,6 @@ export default function QuestionForm() {
     >
       <Corners />
       <p className="hud-label flex items-center gap-3 text-accent">
-        <span className="text-zinc-500">// 01</span>
-        <span className="h-px w-10 bg-accent/60" />
         {form.kicker}
       </p>
       <h2 className="mt-5 font-display text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">{form.title}</h2>
