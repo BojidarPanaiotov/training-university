@@ -44,7 +44,6 @@ export default function About() {
         <h1 className="mt-6 font-display text-4xl font-black uppercase leading-[0.92] tracking-tight text-white sm:text-6xl">
           {copy.title}
         </h1>
-        <p className="mt-8 text-lg leading-relaxed text-zinc-300">{copy.text}</p>
 
         <QuestionForm />
       </section>
