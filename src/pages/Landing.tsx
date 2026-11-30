@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import { Activity, ArrowRight, ArrowUpRight, CirclePlay as PlayCircle, Flame, Gauge, Target, Zap } from "lucide-react";
-import { Corners, CountUp, Ecg, LiveNumber } from "../components/Hud";
-import { courses, heroImage, testimonials } from "../data/courses";
+import { ArrowRight, CirclePlay as PlayCircle, Gauge, Target } from "lucide-react";
+import { Corners, Ecg } from "../components/Hud";
+import QuestionForm from "../components/QuestionForm";
+import { courses, heroImage } from "../data/courses";
 import ui from "../locales/bg/ui.json";
 import { format } from "../locales/format";
 
@@ -13,15 +13,6 @@ const orbitChips = courses.map((c, i) => ({ label: c.category, angle: (360 / cou
 const protocolIcons = [PlayCircle, Target, Gauge];
 const protocol = copy.protocol.map((step, i) => ({ ...step, icon: protocolIcons[i] }));
 
-const metricValues = [78, 64, 86, 71];
-const metricColors = [
-  "from-accent to-lime-300",
-  "from-plasma to-sky-400",
-  "from-pulse to-orange-400",
-  "from-fuchsia-400 to-plasma",
-];
-const metrics = copy.metrics.map((label, i) => ({ label, value: metricValues[i], color: metricColors[i] }));
-
 const reelPhotos = [
   "https://images.pexels.com/photos/19138965/pexels-photo-19138965.jpeg?auto=compress&cs=tinysrgb&w=900",
   "https://images.pexels.com/photos/4803672/pexels-photo-4803672.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -32,6 +23,12 @@ const reelPhotos = [
 ];
 const reelWidths = ["w-64", "w-72", "w-[26rem]", "w-80", "w-[24rem]", "w-72"];
 const reel = copy.reel.map((item, i) => ({ ...item, src: reelPhotos[i], width: reelWidths[i] }));
+
+function scrollToContact(event: { preventDefault: () => void }) {
+  event.preventDefault();
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.replaceState(null, "", "#contact");
+}
 
 function SectionTag({ n, children }: { n: string; children: string }) {
   return (
@@ -51,17 +48,7 @@ export default function Landing() {
       {/* HERO */}
       <section className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-12 px-5 pb-10 pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
         <div className="relative z-10 min-w-0 @container">
-          <p className="hud-label flex animate-rise items-center gap-3">
-            <span className="flex items-center gap-2 text-accent">
-              <span className="h-2 w-2 animate-blink bg-accent" /> {copy.online}
-            </span>
-            <span className="text-zinc-500">|</span>
-            <span>
-              <LiveNumber min={2410} max={2560} interval={1400} /> {copy.trainingNow}
-            </span>
-          </p>
-
-          <h1 className="mt-8 max-w-full font-display text-[clamp(2.6rem,12cqi,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em]">
+          <h1 className="max-w-full font-display text-[clamp(2.6rem,12cqi,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em]">
             <span className="block animate-rise [animation-delay:100ms]">{copy.headline[0]}</span>
             <span className="outline-text block animate-rise [animation-delay:200ms]">{copy.headline[1]}</span>
             <span className="gradient-text block animate-rise [animation-delay:300ms]">{copy.headline[2]}</span>
@@ -72,27 +59,14 @@ export default function Landing() {
           </p>
 
           <div className="mt-10 flex animate-rise flex-wrap gap-4 [animation-delay:500ms]">
-            <a href="#programs" className="btn-primary group">
+            <a href="#contact" onClick={scrollToContact} className="btn-primary group">
               {copy.startTraining}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
-            <Link to={`/courses/${lead.slug}`} className="btn-ghost">
+            <a href="#contact" onClick={scrollToContact} className="btn-ghost">
               <PlayCircle className="h-4 w-4" /> {copy.freeSession}
-            </Link>
+            </a>
           </div>
-
-          <dl className="mt-14 grid max-w-md animate-rise grid-cols-3 border-t border-white/10 pt-6 [animation-delay:600ms]">
-            {[
-              [copy.heroStats[0], "05"],
-              [copy.heroStats[1], "24"],
-              [copy.heroStats[2], "87"],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="hud-label">{label}</dt>
-                <dd className="mt-1 font-display text-3xl font-bold text-white">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* HUD orb */}
@@ -144,35 +118,15 @@ export default function Landing() {
             })}
           </div>
 
-          <div className="absolute left-[2%] top-[12%] animate-float border border-white/10 bg-ink-950/80 p-3 backdrop-blur-xl">
-            <Corners />
-            <p className="hud-label flex items-center gap-1.5 !text-[9px]">
-              <Activity className="h-3 w-3 text-pulse" /> {ui.hud.heartRate}
-            </p>
-            <p className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              <LiveNumber min={136} max={152} />
-              <span className="ml-1 font-mono text-xs text-pulse">{ui.units.bpm}</span>
-            </p>
-          </div>
-
-          <div className="absolute bottom-[14%] right-[2%] animate-float border border-white/10 bg-ink-950/80 p-3 backdrop-blur-xl [animation-delay:-3s]">
-            <Corners className="border-plasma" />
-            <p className="hud-label flex items-center gap-1.5 !text-[9px]">
-              <Flame className="h-3 w-3 text-orange-400" /> {ui.hud.burned}
-            </p>
-            <p className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              486<span className="ml-1 font-mono text-xs text-plasma">{ui.units.kcal}</span>
-            </p>
-          </div>
-
-          <div className="absolute bottom-[2%] left-[8%] hidden animate-float border border-accent/40 bg-accent px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-ink-950 [animation-delay:-1.5s] sm:block">
-            <Zap className="mr-1 inline h-3 w-3" /> {copy.streak}
-          </div>
           </div>
         </div>
       </section>
 
       <Ecg className="h-16 w-full sm:h-24" />
+
+      <section className="mx-auto max-w-3xl px-5 pb-8">
+        <QuestionForm />
+      </section>
 
       {/* MARQUEE */}
       <section aria-label={copy.disciplinesLabel} className="relative my-16 h-40 sm:h-48">
@@ -241,10 +195,9 @@ export default function Landing() {
 
         <div className="mt-12 grid auto-rows-[18rem] gap-4 md:grid-cols-2 lg:auto-rows-[20rem] lg:grid-cols-3">
           {[lead, ...rest].map((c, i) => (
-            <Link
+            <article
               key={c.slug}
-              to={`/courses/${c.slug}`}
-              className={`group relative overflow-hidden border border-white/10 bg-ink-800 focus-visible:outline-2 focus-visible:outline-accent ${
+              className={`group relative overflow-hidden border border-white/10 bg-ink-800 ${
                 i === 0 ? "md:row-span-2" : ""
               }`}
             >
@@ -260,18 +213,13 @@ export default function Landing() {
               />
               <Corners className="border-white/0 transition-colors group-hover:border-accent" />
 
-              <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
-                <div className="flex items-start justify-between">
-                  <span className="hud-label border border-white/15 bg-ink-950/60 px-2 py-1 !text-white backdrop-blur">
-                    {c.code}
-                  </span>
-                  <span className="grid h-10 w-10 place-items-center bg-white/10 backdrop-blur transition group-hover:rotate-45 group-hover:bg-accent group-hover:text-ink-950">
-                    <ArrowUpRight className="h-5 w-5" />
-                  </span>
-                </div>
+              <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
+                <span className="hud-label absolute left-5 top-5 border border-white/15 bg-ink-950/60 px-2 py-1 !text-white backdrop-blur sm:left-6 sm:top-6">
+                  {c.code}
+                </span>
                 <div>
                   <p className="hud-label !text-accent">
-                    {c.level} · {format(ui.card.hours, { hours: c.hours })} · ★ {c.rating}
+                    {c.level} · {format(ui.card.hours, { hours: c.hours })}
                   </p>
                   <h3
                     className={`mt-2 font-black uppercase leading-[0.95] ${i === 0 ? "text-4xl sm:text-6xl" : "text-2xl sm:text-3xl"}`}
@@ -281,121 +229,33 @@ export default function Landing() {
                   <p className="mt-2 text-sm text-zinc-300">{c.title}</p>
                 </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </section>
 
       {/* PROTOCOL */}
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <SectionTag n="02">{copy.protocolTag}</SectionTag>
-            <h2 className="mt-4 text-4xl font-black uppercase leading-none sm:text-6xl">
-              {copy.protocolTitleLead} <span className="outline-text">{copy.protocolTitleAccent}</span>
-            </h2>
-            <ol className="mt-12 space-y-4">
-              {protocol.map(({ n, icon: Icon, title, text }) => (
-                <li
-                  key={n}
-                  className="group relative grid grid-cols-[auto_1fr] items-center gap-6 border border-white/10 bg-white/[0.02] p-5 transition hover:border-accent/50 hover:bg-accent/[0.04]"
-                >
-                  <span className="outline-text font-display text-5xl font-black transition group-hover:[-webkit-text-stroke-color:#d4ff00]">
-                    {n}
-                  </span>
-                  <div>
-                    <h3 className="flex items-center gap-2 text-lg font-bold uppercase">
-                      <Icon className="h-5 w-5 text-accent" /> {title}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-400">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="relative border border-white/10 bg-ink-900/80 p-6 backdrop-blur-xl sm:p-8">
-            <Corners />
-            <div className="flex items-center justify-between">
-              <p className="hud-label">{copy.scanTitle}</p>
-              <p className="hud-label flex items-center gap-2 !text-accent">
-                <span className="h-1.5 w-1.5 animate-blink rounded-full bg-accent" /> {ui.hud.live}
-              </p>
-            </div>
-            <p className="mt-6 font-display text-6xl font-black text-white">
-              <CountUp to={92} />
-              <span className="text-2xl text-accent">/100</span>
-            </p>
-            <p className="mt-1 text-sm text-zinc-400">{copy.scoreCaption}</p>
-            <div className="mt-8 space-y-5">
-              {metrics.map((m) => (
-                <div key={m.label}>
-                  <div className="flex justify-between font-mono text-xs uppercase tracking-widest">
-                    <span className="text-zinc-300">{m.label}</span>
-                    <span className="text-white">{m.value}%</span>
-                  </div>
-                  <div className="mt-2 h-2 bg-white/5">
-                    <div
-                      className={`h-full bg-gradient-to-r ${m.color} shadow-[0_0_12px_rgba(212,255,0,0.4)]`}
-                      style={{ width: `${m.value}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="hud-label mt-8">{copy.lastDays}</p>
-            <div className="mt-3 grid grid-cols-14 gap-1" aria-label={copy.streakCalendar}>
-              {Array.from({ length: 28 }, (_, i) => {
-                const level = [3, 2, 0, 3, 1, 3, 2, 3, 3, 0, 2, 3, 1, 3, 3, 2, 3, 0, 3, 3, 2, 3, 3, 1, 3, 3, 3, 3][i];
-                const shade = ["bg-white/5", "bg-accent/25", "bg-accent/55", "bg-accent"][level];
-                return <span key={i} className={`aspect-square ${shade}`} />;
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="border-y border-white/10 bg-white/[0.02]">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-white/10 px-5 lg:grid-cols-4 lg:divide-x">
-          {[
-            { label: copy.stats[0], node: <CountUp to={145} suffix={copy.statSuffixes[0]} /> },
-            { label: copy.stats[1], node: <CountUp to={4.9} decimals={1} suffix={copy.statSuffixes[1]} /> },
-            { label: copy.stats[2], node: <CountUp to={92} suffix={copy.statSuffixes[2]} /> },
-            { label: copy.stats[3], node: <CountUp to={3.2} decimals={1} suffix={copy.statSuffixes[3]} /> },
-          ].map((s) => (
-            <div key={s.label} className="px-2 py-10 text-center lg:px-6">
-              <dd className="font-display text-4xl font-black text-white sm:text-5xl">{s.node}</dd>
-              <dt className="hud-label mt-3">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section id="stories" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24">
-        <SectionTag n="03">{copy.storiesTag}</SectionTag>
+        <SectionTag n="02">{copy.protocolTag}</SectionTag>
         <h2 className="mt-4 text-4xl font-black uppercase leading-none sm:text-6xl">
-          {copy.storiesTitleLead} <span className="gradient-text">{copy.storiesTitleAccent}</span>
+          {copy.protocolTitleLead} <span className="outline-text">{copy.protocolTitleAccent}</span>
         </h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <figure
-              key={t.name}
-              className="group relative flex flex-col border border-white/10 bg-white/[0.02] p-7 transition hover:-translate-y-1 hover:border-accent/40"
+        <ol className="mt-12 grid gap-4 lg:grid-cols-3">
+          {protocol.map(({ n, icon: Icon, title, text }) => (
+            <li
+              key={n}
+              className="group relative border border-white/10 bg-white/[0.02] p-5 transition hover:border-accent/50 hover:bg-accent/[0.04]"
             >
-              <span className="font-display text-6xl leading-none text-accent">"</span>
-              <blockquote className="mt-2 flex-1 text-lg leading-relaxed text-zinc-200">{t.quote}</blockquote>
-              <figcaption className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                <span>
-                  <span className="block font-bold text-white">{t.name}</span>
-                  <span className="hud-label mt-1 block">{t.role}</span>
-                </span>
-                <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
-              </figcaption>
-            </figure>
+              <span className="outline-text font-display text-5xl font-black transition group-hover:[-webkit-text-stroke-color:#d4ff00]">
+                {n}
+              </span>
+              <h3 className="mt-4 flex items-center gap-2 text-lg font-bold uppercase">
+                <Icon className="h-5 w-5 text-accent" /> {title}
+              </h3>
+              <p className="mt-1 text-sm text-zinc-400">{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* CTA */}
@@ -407,7 +267,8 @@ export default function Landing() {
             {copy.ctaTitle}
           </h2>
           <a
-            href="#programs"
+            href="#contact"
+            onClick={scrollToContact}
             className="chamfer relative mt-10 inline-flex items-center gap-2 bg-ink-950 px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-accent transition hover:bg-ink-800"
           >
             {copy.ctaButton} <ArrowRight className="h-4 w-4" />

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Clock, Star, Users } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import type { Course } from "../types";
 import { Corners } from "./Hud";
 import ui from "../locales/bg/ui.json";
@@ -34,12 +34,6 @@ export default function CourseCard({ course, index = 0 }: { course: Course; inde
         <p className="mt-2 flex-1 text-sm text-zinc-400">{course.tagline}</p>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-zinc-300">
-          <span className="flex items-center gap-1">
-            <Star className="h-3.5 w-3.5 fill-accent text-accent" /> {course.rating}
-          </span>
-          <span className="flex items-center gap-1">
-            <Users className="h-3.5 w-3.5" /> {course.students.toLocaleString(ui.locale)}
-          </span>
           <span className="flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" /> {format(ui.card.hours, { hours: course.hours })}
           </span>

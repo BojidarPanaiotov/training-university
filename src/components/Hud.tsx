@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from "react";
-
 export function Corners({ className = "border-accent" }: { className?: string }) {
   const base = `pointer-events-none absolute h-3 w-3 ${className}`;
   return (
@@ -10,51 +8,6 @@ export function Corners({ className = "border-accent" }: { className?: string })
       <span aria-hidden className={`${base} bottom-0 right-0 border-b-2 border-r-2`} />
     </>
   );
-}
-
-export function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimals?: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min((now - start) / 1600, 1);
-        setValue(to * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [to]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {value.toFixed(decimals)}
-      {suffix}
-    </span>
-  );
-}
-
-export function LiveNumber({ min, max, interval = 900 }: { min: number; max: number; interval?: number }) {
-  const [value, setValue] = useState(Math.round((min + max) / 2));
-  useEffect(() => {
-    const id = setInterval(() => {
-      setValue((v) => Math.min(max, Math.max(min, v + Math.round(Math.random() * 6 - 3))));
-    }, interval);
-    return () => clearInterval(id);
-  }, [min, max, interval]);
-  return <span className="tabular-nums">{value}</span>;
 }
 
 const beat = "h40 l8 -6 l6 6 h10 l5 10 l7 -58 l7 70 l6 -22 h12 l10 -10 l10 10 h40";

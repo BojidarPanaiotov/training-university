@@ -5,7 +5,6 @@ import ui from "../locales/bg/ui.json";
 
 const links = [
   { to: "/#programs", label: ui.nav.programs },
-  { to: "/#stories", label: ui.nav.results },
   { to: "/about", label: ui.nav.about },
 ];
 
@@ -31,6 +30,14 @@ export default function Navbar() {
 
   const close = () => setOpen(false);
 
+  const openContact = (event: { preventDefault: () => void }) => {
+    if (window.location.pathname !== "/") return;
+    const form = document.getElementById("contact");
+    if (!form) return;
+    event.preventDefault();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
@@ -44,8 +51,6 @@ export default function Navbar() {
           </span>
           <span className="font-display text-lg font-black uppercase tracking-tight text-white">
             {ui.brand.lead}
-            <span className="text-accent">/</span>
-            {ui.brand.mark}
           </span>
         </Link>
 
@@ -59,7 +64,7 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
-          <Link to="/#programs" className="btn-primary ml-2 !px-5 !py-2.5 !text-sm">
+          <Link to="/#contact" onClick={openContact} className="btn-primary ml-2 !px-5 !py-2.5 !text-sm">
             {ui.nav.startNow}
           </Link>
         </div>
@@ -89,7 +94,7 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/#programs" onClick={close} className="btn-primary mt-2 !text-sm">
+            <Link to="/#contact" onClick={(event) => { close(); openContact(event); }} className="btn-primary mt-2 !text-sm">
               {ui.nav.startNow}
             </Link>
           </div>

@@ -23,9 +23,6 @@ export interface Course {
   category: string;
   level: Level;
   hours: number;
-  rating: number;
-  students: number;
-  instructor: { name: string; role: string };
   gradient: string;
   image: string;
   code: string;
